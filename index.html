@@ -1,10 +1,21 @@
 <!doctype html>
+<!--
+  HOW TO EDIT: press Ctrl+F and search for "EDIT" to jump to each spot.
+    EDIT 1  Hero intro sentence
+    EDIT 2  Email campaign: description, image, link
+    EDIT 3  Social media: description, image, link
+    EDIT 4  About me
+    EDIT 5  Certificates (hidden until you add them)
+    EDIT 6  n8n live form link (hidden, the form is offline)
+    EDIT 7  AI edits in the design gallery (hidden until you add pictures)
+  Put new pictures in the images folder, then change the src="..." to match.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>John Martie Salvoro | Web Developer & Graphic Designer</title>
-<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="icon" type="image/png" href="images/web/favicon.png">
 <meta name="description" content="Portfolio of John Martie Salvoro: web development, graphic design, email marketing, and social media scheduling.">
 <style>
   :root {
@@ -341,7 +352,23 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .card, .btn, .skill-box, .tag, .thumb img { transition: none; }
   }
-  @media (max-width: 640px) { .links a.hide-sm { display: none; } section { padding: 64px 0; } }
+  @media (max-width: 640px) { section { padding: 64px 0; } }
+
+  /* Menu button on phones and tablets */
+  .nav-btns { display: flex; gap: 10px; margin-left: 22px; }
+  nav .links { margin-left: auto; }
+  #menu-btn { display: none; }
+  section[id] { scroll-margin-top: 64px; }
+  @media (max-width: 860px) {
+    #menu-btn { display: block; }
+    nav .links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    nav .links.open { display: flex; }
+    nav .links a { padding: 12px 0; }
+  }
 </style>
 </head>
 <body>
@@ -351,16 +378,21 @@
   <div class="wrap">
     <nav aria-label="Main">
       <a href="#top" class="logo">Portfolio</a>
-      <div class="links">
-        <a class="hide-sm" href="#projects">Websites</a>
-        <a class="hide-sm" href="#marketing">Marketing</a>
-        <a class="hide-sm" href="#designs">Designs</a>
-        <a class="hide-sm" href="#techstack">Tech Stack</a>
-        <a class="hide-sm" href="#skills">Skills</a>
-        <a class="hide-sm" href="#about">About</a>
-        <a class="hide-sm" href="#certificates">Certificates</a>
+      <div class="links" id="menu">
+        <a href="#projects">Websites</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#designs">Designs</a>
+        <a href="#techstack">Tech Stack</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <!-- EDIT 5 menu link: move this out of the comment when you add certificates.
+        <a href="#certificates">Certificates</a>
+        -->
         <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-btns">
         <button class="icon-btn" id="theme" aria-label="Toggle light and dark theme">◐</button>
+        <button class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
       </div>
     </nav>
   </div>
@@ -373,7 +405,8 @@
      <div class="hero-text">
       <span class="eyebrow"><span class="typed" id="typed">Web Developer · Graphic Designer</span></span>
       <h1>Hi, I'm <span class="grad">John Martie Salvoro</span>.<br>I build websites and design visuals that get noticed.</h1>
-      <p>Web developer and graphic designer who also handles email marketing and social media scheduling. Replace this with one or two sentences about what you do and who you do it for.</p>
+      <!-- EDIT 1: your intro. Say what you do and who you do it for. -->
+      <p>Web developer and graphic designer who also handles email marketing and social media scheduling.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">View my work</a>
         <a class="btn ghost" href="#designs">See my designs</a>
@@ -384,7 +417,7 @@
      <figure class="photo-card">
        <div class="photo-frame">
          <span class="ph" aria-hidden="true">JM</span>
-         <img src="images/photo.png" alt="Portrait of John Martie Salvoro in graduation attire" onerror="this.remove()">
+         <img src="images/web/photo.jpg" alt="Portrait of John Martie Salvoro in graduation attire" onerror="this.remove()">
        </div>
        <figcaption class="photo-badge">🎓 Fresh Graduate</figcaption>
      </figure>
@@ -398,7 +431,7 @@
       <p class="sub reveal">Two websites I designed and developed. Click Live Preview to try them.</p>
       <div class="grid" id="project-grid">
         <article class="card reveal" data-cat="web">
-          <div class="thumb t1">Java Odyssey<img src="images/javaodyssey.png" alt="Screenshot of Java Odyssey" loading="lazy" onerror="this.remove()"></div>
+          <div class="thumb t1">Java Odyssey<img src="images/web/javaodyssey.jpg" alt="Screenshot of Java Odyssey" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body">
             <h3>Java Odyssey</h3>
             <p>An educational RPG thesis project that combines storytelling, gameplay, and Java programming lessons for beginner learners.</p>
@@ -407,7 +440,7 @@
           </div>
         </article>
         <article class="card reveal" data-cat="web">
-          <div class="thumb t3">The Perfect Fit Collection<img src="images/lacoste.png" alt="Screenshot of The Perfect Fit Collection" loading="lazy" onerror="this.remove()"></div>
+          <div class="thumb t3">The Perfect Fit Collection<img src="images/web/lacoste.jpg" alt="Screenshot of The Perfect Fit Collection" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body">
             <h3>The Perfect Fit Collection</h3>
             <p>A modern e-commerce website built for showcasing premium apparel with clean layouts and responsive design.</p>
@@ -432,30 +465,38 @@
       </div>
       <div class="grid" id="marketing-grid">
         <article class="card reveal" data-cat="email">
-          <div class="thumb t4">Email Campaign<img src="images/email-1.png" alt="Email marketing campaign preview" loading="lazy" onerror="this.remove()"></div>
+          <div class="thumb t4">Email Campaign<img src="images/web/email-1.jpg" alt="Email marketing campaign preview" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body">
             <h3>Email Marketing Campaign</h3>
-            <p>Designed, wrote, and scheduled an email campaign. Add your results here: open rate, click rate, sales, and the audience size.</p>
+            <!-- EDIT 2: add your real results (open rate, click rate, sales, audience size). -->
+            <p>Designed, wrote, and scheduled an email campaign.</p>
             <div class="tags"><span class="tag">Email Design</span><span class="tag">Copywriting</span><span class="tag">Automation</span></div>
-            <div class="card-links"><a href="#" target="_blank" rel="noopener">View campaign ↗</a></div>
+            <!-- EDIT 2 link: put your link in place of YOUR-LINK, then delete this whole line and the closing arrow line below the link.
+            <div class="card-links"><a href="YOUR-LINK" target="_blank" rel="noopener">View campaign ↗</a></div>
+            -->
           </div>
         </article>
         <article class="card reveal" data-cat="social">
           <div class="thumb t2">Social Media<img src="images/social-schedule-1.png" alt="Social media content calendar preview" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body">
             <h3>Social Media Scheduling</h3>
-            <p>Planned a content calendar and scheduled posts across platforms. Mention the brand, how many posts per week, and the growth you saw.</p>
+            <!-- EDIT 3: add the brand, posts per week, and growth. -->
+            <p>Planned a content calendar and scheduled posts across platforms.</p>
             <div class="tags"><span class="tag">Content Calendar</span><span class="tag">Scheduling</span><span class="tag">Canva</span></div>
-            <div class="card-links"><a href="#" target="_blank" rel="noopener">View samples ↗</a></div>
+            <!-- EDIT 3 link: put your link in place of YOUR-LINK, then delete this whole line and the closing arrow line below the link.
+            <div class="card-links"><a href="YOUR-LINK" target="_blank" rel="noopener">View samples ↗</a></div>
+            -->
           </div>
         </article>
         <article class="card reveal" data-cat="automation">
-          <div class="thumb t1">n8n Automation<img src="images/workflow.png" alt="n8n lead qualifier workflow" loading="lazy" onerror="this.remove()"></div>
+          <div class="thumb t1">n8n Automation<img src="images/web/workflow.jpg" alt="n8n lead qualifier workflow" loading="lazy" onerror="this.remove()"></div>
           <div class="card-body">
             <h3>AI-Powered Lead Qualifier</h3>
             <p>Built an n8n workflow that sorts every form inquiry into HOT or COLD by budget. HOT leads get a personalized email written by AI (Google Gemma) and the team is notified instantly. COLD leads get a nurture email with a free resource. Every lead is logged in Google Sheets.</p>
             <div class="tags"><span class="tag">n8n</span><span class="tag">AI (Gemma)</span><span class="tag">Gmail</span><span class="tag">Google Sheets</span></div>
+            <!-- EDIT 6 link: this n8n form is offline (404, "No instance here"). When it works again, update the link, then delete this whole line and the closing arrow line below the link.
             <div class="card-links"><a href="https://martie.app.n8n.cloud/form/4d131231-615c-4b4f-91ea-c1bee420266b" target="_blank" rel="noopener">Try the live form ↗</a></div>
+            -->
           </div>
         </article>
       </div>
@@ -472,12 +513,18 @@
         <button class="fbtn" data-filter="ads">Advertisement</button>
         <button class="fbtn" data-filter="mockup">Mock ups &amp; Stickers</button>
         <button class="fbtn" data-filter="photo">Photo Editing</button>
+        <!-- EDIT 7 filter button: move this out of the comment when you add AI edits.
+        <button class="fbtn" data-filter="ai">AI Edits</button>
+        -->
       </div>
       <div class="gallery" id="gallery">
-        <button class="shot reveal" data-cat="ads"><img src="images/IMAGE%201.jpg" alt="Advertisement design 1" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
-        <button class="shot reveal" data-cat="mockup"><img src="images/Image%203.png" alt="Mock up and sticker design 2" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Mock ups &amp; Stickers</span></button>
-        <button class="shot reveal" data-cat="mockup"><img src="images/Image%203.jpg" alt="Mock up and sticker design 3" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Mock ups &amp; Stickers</span></button>
-        <button class="shot reveal" data-cat="photo"><img src="images/IMAGE%204.png" alt="Photo editing work 4" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Photo Editing</span></button>
+        <button class="shot reveal" data-cat="ads"><img src="images/web/design-ad-1.jpg" width="1400" height="933" alt="Advertisement design 1" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
+        <button class="shot reveal" data-cat="mockup"><img src="images/web/design-mockup-1.jpg" width="1400" height="933" alt="Mock up and sticker design 2" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Mock ups &amp; Stickers</span></button>
+        <button class="shot reveal" data-cat="mockup"><img src="images/web/design-mockup-2.jpg" width="1080" height="1080" alt="Mock up and sticker design 3" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Mock ups &amp; Stickers</span></button>
+        <button class="shot reveal" data-cat="photo"><img src="images/web/design-photo-1.jpg" width="1400" height="933" alt="Photo editing work 4" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Photo Editing</span></button>
+        <!-- EDIT 7: copy the line below once per picture, then move it out of the comment.
+        <button class="shot reveal" data-cat="ai"><img src="images/YOUR-AI-EDIT.jpg" alt="AI edit 1" onerror="this.closest('.shot').remove()"><span class="shot-label">AI Edits</span></button>
+        -->
       </div>
     </div>
   </section>
@@ -539,8 +586,9 @@
       <p class="sub reveal">A little context on who's behind the code.</p>
       <div class="about">
         <div class="reveal">
-          <p>Write two short paragraphs here: how you got into web development, what you enjoy building, and what you're learning now.</p>
-          <p>Mention what you're looking for, whether that's a full-time role, freelance projects, or collaborations.</p>
+          <!-- EDIT 4: draft based on your resume. Rewrite it in your own words. -->
+          <p>I studied Computer Science at Emilio Aguinaldo College (2022–2026). For my thesis project I built Java Odyssey, an educational RPG that teaches Java to beginners.</p>
+          <p>I also worked as a Graphic Artist at Stratos Digital Commerce Corp., designing social media ads, product posters, and banners for e-commerce campaigns. I'm open to work in web development, design, and marketing.</p>
         </div>
         <ul class="facts reveal">
           <li><span>Based in</span> Cavite, Philippines</li>
@@ -551,8 +599,20 @@
     </div>
   </section>
 
-  <!-- CERTIFICATIONS -->
-  
+  <!-- EDIT 5: CERTIFICATES. To show this section, fill it in, then delete this line and the closing arrow line under it.
+  <section id="certificates">
+    <div class="wrap">
+      <h2 class="reveal">Certificates</h2>
+      <p class="sub reveal">Click a certificate to view it larger.</p>
+      <div class="certs">
+        <button class="cert reveal">
+          <span class="cert-img"><img src="images/YOUR-CERTIFICATE.jpg" alt="Certificate name"></span>
+          <span class="cert-info"><h3>Certificate name</h3><p>Issuer, year</p></span>
+        </button>
+      </div>
+    </div>
+  </section>
+  -->
 
   <!-- CONTACT -->
   <section id="contact" class="contact">
@@ -573,8 +633,6 @@
 </footer>
 
 <script>
-  // Footer year
-
   // Theme toggle (remembers choice when storage is available)
   var root = document.documentElement;
   var saved = null;
@@ -586,6 +644,15 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
+
+  // Menu button on phones and tablets
+  (function () {
+    var btn = document.getElementById('menu-btn'), menu = document.getElementById('menu');
+    function set(open) { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); }
+    btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
 
   // Duplicate marquee items so the loop is seamless
   document.querySelectorAll('.track').forEach(function (track) {
