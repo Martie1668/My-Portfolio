@@ -7,7 +7,7 @@
     EDIT 4  About me
     EDIT 5  Certificates (hidden until you add them)
     EDIT 6  n8n live form link (hidden, the form is offline)
-    EDIT 7  AI edits in the design gallery (hidden until you add pictures)
+    EDIT 7  AI edits in the design gallery
   Put new pictures in the images folder, then change the src="..." to match.
 -->
 <html lang="en">
@@ -225,6 +225,12 @@
   dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1000px); margin: auto; overflow: visible; }
   dialog.lightbox::backdrop { background: rgba(0,0,0,.85); }
   .lightbox img { display: block; max-width: 100%; max-height: 80vh; border-radius: 12px; margin: 0 auto; }
+  .lightbox video { display: block; margin: 0 auto; aspect-ratio: var(--ar, 16 / 9); width: min(92vw, 1000px, calc(80vh * (var(--ar, 16 / 9)))); border-radius: 12px; background: #000; }
+  .play {
+    position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center; padding-left: 4px; font-size: 1.2rem;
+    background: rgba(0,0,0,.65); color: #fff; border: 2px solid #fff;
+  }
   .lightbox p { text-align: center; color: #fff; margin-top: 12px; }
   .lightbox-close { position: absolute; top: -48px; right: 0; background: var(--surface); }
   .chip .emoji { font-size: 1.5rem; line-height: 1; animation: bob 3.2s ease-in-out infinite; }
@@ -507,17 +513,21 @@
   <section id="designs">
     <div class="wrap">
       <h2 class="reveal">Graphic design &amp; edits</h2>
-      <p class="sub reveal">Advertisements, mock-ups, stickers, and photo edits. Click any piece to view it larger.</p>
+      <p class="sub reveal">Advertisements, mock-ups, stickers, photo edits, and AI edits. Click any piece to view it larger.</p>
       <div class="filters reveal" data-target="#gallery" role="group" aria-label="Filter designs">
         <button class="fbtn active" data-filter="all">All</button>
         <button class="fbtn" data-filter="ads">Advertisement</button>
         <button class="fbtn" data-filter="mockup">Mock ups &amp; Stickers</button>
         <button class="fbtn" data-filter="photo">Photo Editing</button>
-        <!-- EDIT 7 filter button: move this out of the comment when you add AI edits.
         <button class="fbtn" data-filter="ai">AI Edits</button>
-        -->
       </div>
       <div class="gallery" id="gallery">
+        <button class="shot reveal" data-cat="ai" data-video="videos/martie-film.mp4" aria-label="Play video: John Martie Salvoro intro film"><img src="images/web/martie-film.jpg" width="1280" height="720" alt="John Martie Salvoro intro film" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="shot-label">AI Edits</span></button>
+        <button class="shot reveal" data-cat="ai" data-video="videos/mustang-edit.mp4" aria-label="Play video: Ford Mustang GT edit"><img src="images/web/mustang-edit.jpg" width="720" height="1280" alt="Ford Mustang GT edit" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="shot-label">AI Edits</span></button>
+        <button class="shot reveal" data-cat="ads"><img src="images/web/lullababy-ad.jpg" width="1080" height="1080" alt="Lullababy product ad" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
+        <button class="shot reveal" data-cat="ads"><img src="images/web/scar-angel-ad-1.jpg" width="1080" height="1080" alt="Scar Angel product ad" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
+        <button class="shot reveal" data-cat="ads"><img src="images/web/lullababy-howto.jpg" width="1080" height="1080" alt="Lullababy how-to-use ad" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
+        <button class="shot reveal" data-cat="ads"><img src="images/web/scar-angel-ad-2.jpg" width="1080" height="1080" alt="Scar Angel limited offer ad" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
         <button class="shot reveal" data-cat="ads"><img src="images/web/design-ad-1.jpg" width="1400" height="933" alt="Advertisement design 1" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Advertisement</span></button>
         <button class="shot reveal" data-cat="mockup"><img src="images/web/design-mockup-1.jpg" width="1400" height="933" alt="Mock up and sticker design 2" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Mock ups &amp; Stickers</span></button>
         <button class="shot reveal" data-cat="mockup"><img src="images/web/design-mockup-2.jpg" width="1080" height="1080" alt="Mock up and sticker design 3" loading="lazy" onerror="this.closest('.shot').remove()"><span class="shot-label">Mock ups &amp; Stickers</span></button>
@@ -532,6 +542,7 @@
   <dialog class="lightbox" id="lightbox" aria-label="Design preview">
     <button class="icon-btn lightbox-close" id="lb-close" aria-label="Close preview">✕</button>
     <img id="lb-img" alt="">
+    <video id="lb-video" controls playsinline preload="none" hidden></video>
     <p id="lb-cap"></p>
   </dialog>
 
@@ -703,18 +714,37 @@
   if (lb && lb.showModal) {
     var lbImg = document.getElementById('lb-img');
     var lbCap = document.getElementById('lb-cap');
+    var lbVid = document.getElementById('lb-video');
     document.addEventListener('click', function (e) {
       var shot = e.target.closest('.shot, .cert');
       if (!shot) return;
       var img = shot.querySelector('img');
       if (!img) return; // no real image added yet
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
+      var video = shot.getAttribute('data-video');
+      lbImg.hidden = !!video;
+      lbVid.hidden = !video;
+      if (video) {
+        lbVid.style.setProperty('--ar', img.getAttribute('width') + ' / ' + img.getAttribute('height'));
+        lbVid.src = video;
+      } else {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+      }
       lbCap.textContent = img.alt;
       lb.showModal();
+      if (video) { var p = lbVid.play(); if (p) p.catch(function () {}); }
     });
-    document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    // Stop the video when the preview closes
+    function stopVideo() {
+      if (lb.open) return; // another preview is already showing
+      lbVid.pause();
+      lbVid.removeAttribute('src');
+      lbVid.load();
+    }
+    function closePreview() { lb.close(); stopVideo(); }
+    lb.addEventListener('close', stopVideo); // Esc key
+    document.getElementById('lb-close').addEventListener('click', closePreview);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closePreview(); });
   }
 
   // Reveal on scroll
